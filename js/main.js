@@ -22,8 +22,8 @@
   }
 
   async function playLoader() {
-    const line = loaderLogo.querySelector('.mark-line');
-    const fill = loaderLogo.querySelector('.mark-fill');
+    const brushBody = loaderLogo.querySelector('.brush--body');
+    const brushArms = [...loaderLogo.querySelectorAll('.brush--arm')];
     const letters = [...loaderLogo.querySelectorAll('.letter')];
 
     // Start with the red "a" mark alone in the centre of the screen.
@@ -31,11 +31,13 @@
     const markOffset = (0.5 - 124 / 1493) * 100;
     loaderLogo.style.transform = `translateX(${markOffset}%)`;
 
-    // 1. The mark draws itself as a line, then fills in.
-    await animate(line, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
-      { duration: 1100, easing: EASE_IN_OUT, delay: 200 });
-    animate(fill, [{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
-    await animate(line, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 });
+    // 1. The "a" is painted in one stroke: in along the bottom, round the
+    //    curve and up the diagonal; then the arrow's two arms open out.
+    const paint = (el, duration, easing, delay = 0) =>
+      animate(el, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration, easing, delay });
+    await paint(brushBody, 1000, 'cubic-bezier(0.65, 0, 0.35, 1)', 250);
+    await Promise.all(brushArms.map(arm => paint(arm, 520, EASE_OUT)));
+    await new Promise(r => setTimeout(r, 150));
 
     // 2. The logo slides to centre while "qeeq" rises in, letter by letter.
     const slide = animate(loaderLogo,
@@ -78,6 +80,43 @@
     const start = () => playLoader().catch(revealPage);
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(start, start);
   }
+
+  // ---------- Header logo: hover repaints the symbol, then shows the name ----------
+  const brand = document.getElementById('brand');
+  const hBody = brand.querySelector('.hbrush--body');
+  const hArms = [...brand.querySelectorAll('.hbrush--arm')];
+  let hoverRun = 0;
+  let hoverAnims = [];
+
+  async function brandEnter() {
+    const run = ++hoverRun;
+    hoverAnims.forEach(a => a.cancel());
+    brand.classList.remove('is-expanded');
+    if (reduceMotion) { brand.classList.add('is-expanded'); return; }
+    // Hide all of the symbol, then paint it back in.
+    [hBody, ...hArms].forEach(el => { el.style.strokeDashoffset = '1'; });
+    const stroke = (el, duration, easing) => {
+      const a = el.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration, easing });
+      hoverAnims.push(a);
+      return a.finished.then(() => { el.style.strokeDashoffset = ''; });
+    };
+    try {
+      await stroke(hBody, 420, 'cubic-bezier(0.65, 0, 0.35, 1)');
+      await Promise.all(hArms.map(arm => stroke(arm, 220, EASE_OUT)));
+    } catch (e) { return; } // cancelled by a newer hover or by leaving
+    if (run === hoverRun) brand.classList.add('is-expanded');
+  }
+  function brandLeave() {
+    hoverRun++;
+    hoverAnims.forEach(a => a.cancel());
+    hoverAnims = [];
+    [hBody, ...hArms].forEach(el => { el.style.strokeDashoffset = ''; });
+    brand.classList.remove('is-expanded');
+  }
+  brand.addEventListener('mouseenter', brandEnter);
+  brand.addEventListener('mouseleave', brandLeave);
+  brand.addEventListener('focus', () => { if (brand.matches(':focus-visible')) brandEnter(); });
+  brand.addEventListener('blur', brandLeave);
 
   // ---------- Menu: "Our story" video card ----------
   // Put the video file's path in data-src on #storyVideo to make it play.

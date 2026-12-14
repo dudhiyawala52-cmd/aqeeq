@@ -46,15 +46,16 @@ html:not(.js) .loader { display: none; }
   overflow: visible;
   transform-origin: 0 0;
 }
-.mark-line {
+.brush {
   fill: none;
-  stroke: var(--red);
-  stroke-width: 12;
+  stroke: #fff;
+  stroke-width: 74;
+  stroke-linecap: butt;
   stroke-linejoin: round;
-  stroke-dasharray: 1;
+  stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
 }
-.mark-fill { fill: var(--red); opacity: 0; }
+.mark-fill { fill: var(--red); }
 .letter { fill: var(--white); transform: translateY(105%); transform-box: view-box; }
 
 /* ---------- Header ---------- */
@@ -135,12 +136,20 @@ html:not(.js) .loader { display: none; }
   transform: translateX(-40%);
   transition: transform 0.7s var(--ease-in-out), opacity 0.45s ease;
 }
-/* Hover (or keyboard focus, or an open menu) slides out the full name */
-.brand:hover .brand__word,
-.brand:focus-visible .brand__word,
+/* Hover or keyboard focus repaints the symbol, then slides out the full
+   name (js/main.js adds .is-expanded); an open menu shows it too. */
+.hbrush {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 74;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+.brand.is-expanded .brand__word,
 .navbox.is-open .brand__word { width: calc(var(--h) * 1243 / 389); }
-.brand:hover .brand__word svg,
-.brand:focus-visible .brand__word svg,
+.brand.is-expanded .brand__word svg,
 .navbox.is-open .brand__word svg { opacity: 1; transform: none; transition-delay: 0s, 0.1s; }
 .js body.is-loading .brand { visibility: hidden; }
 
