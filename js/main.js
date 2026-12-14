@@ -17,19 +17,25 @@
     });
   }
 
-  // Paint the red "a" as one continuous movement: in along the bottom,
-  // round the curve, up the diagonal, and straight on into the two arms
-  // opening out from the tip. One easing runs across the whole distance,
-  // so the speed never drops between the stroke and the arms.
-  function paintMark(bodyEl, armEls, duration, isCancelled = () => false) {
-    const bodyLen = bodyEl.getTotalLength();
-    const armLen = 243; // the longer arm's visible length, in logo units
-    const total = bodyLen + armLen;
+  // Draw the red "a" as one continuous movement: in along the bottom,
+  // round the curve, up the diagonal into the tip, and on into the two arms
+  // growing outward from the tip. One easing runs across the whole
+  // distance, so the speed never drops between the parts.
+  function paintMark(svgEl, isCancelled = () => false, duration = 1500) {
+    const chain = [...svgEl.querySelectorAll('[class*="__seg--"]')];
+    const arms = [...svgEl.querySelectorAll('[class*="__arm"]')];
+    const chainLens = chain.map(el => el.getTotalLength());
+    const armLen = Math.max(...arms.map(el => el.getTotalLength()));
+    const total = chainLens.reduce((a, b) => a + b, 0) + armLen;
     const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const set = d => {
-      bodyEl.style.strokeDashoffset = String(1 - Math.min(d, bodyLen) / bodyLen);
-      const arm = String(1 - Math.max(0, d - bodyLen) / armLen);
-      armEls.forEach(el => { el.style.strokeDashoffset = arm; });
+      chain.forEach((el, i) => {
+        const len = chainLens[i];
+        el.style.strokeDashoffset = String(1 - Math.min(Math.max(d, 0), len) / len);
+        d -= len;
+      });
+      const arm = String(1 - Math.min(Math.max(d, 0), armLen) / armLen);
+      arms.forEach(el => { el.style.strokeDashoffset = arm; });
     };
     set(0);
     return new Promise((resolve, reject) => {
@@ -45,13 +51,15 @@
     });
   }
 
+  function clearMark(svgEl) {
+    svgEl.querySelectorAll('[class*="__seg"]').forEach(el => { el.style.strokeDashoffset = ''; });
+  }
+
   function animate(el, keyframes, options) {
     return el.animate(keyframes, { fill: 'forwards', ...options }).finished;
   }
 
   async function playLoader() {
-    const brushBody = loaderLogo.querySelector('.brush--body');
-    const brushArms = [...loaderLogo.querySelectorAll('.brush--arm')];
     const letters = [...loaderLogo.querySelectorAll('.letter')];
 
     // Start with the red "a" mark alone in the centre of the screen.
@@ -62,7 +70,7 @@
     // 1. The "a" is painted in one stroke: in along the bottom, round the
     //    curve and up the diagonal; then the arrow's two arms open out.
     await new Promise(r => setTimeout(r, 250));
-    await paintMark(brushBody, brushArms, 1500);
+    await paintMark(loaderLogo, undefined, 1500);
     loaderLogo.classList.remove('is-painting');
     await new Promise(r => setTimeout(r, 150));
 
@@ -110,8 +118,7 @@
 
   // ---------- Header logo: hover repaints the symbol, then shows the name ----------
   const brand = document.getElementById('brand');
-  const hBody = brand.querySelector('.hbrush--body');
-  const hArms = [...brand.querySelectorAll('.hbrush--arm')];
+  const brandMark = brand.querySelector('.brand__mark');
   let hoverRun = 0;
 
   async function brandEnter() {
@@ -121,14 +128,14 @@
     // Hide the symbol, then paint it back in the same continuous movement.
     brand.classList.add('is-painting');
     try {
-      await paintMark(hBody, hArms, 650, () => run !== hoverRun);
+      await paintMark(brandMark, () => run !== hoverRun, 650);
     } catch (e) { return; } // cancelled by a newer hover or by leaving
     brand.classList.remove('is-painting');
     if (run === hoverRun) brand.classList.add('is-expanded');
   }
   function brandLeave() {
     hoverRun++;
-    [hBody, ...hArms].forEach(el => { el.style.strokeDashoffset = ''; });
+    clearMark(brandMark);
     brand.classList.remove('is-expanded', 'is-painting');
   }
   brand.addEventListener('mouseenter', brandEnter);

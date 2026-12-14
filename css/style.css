@@ -46,15 +46,19 @@ html:not(.js) .loader { display: none; }
   overflow: visible;
   transform-origin: 0 0;
 }
-.brush {
+/* Mark drawing: strokes inside the logo's outline (see js/main.js). */
+.draw__seg, .hdraw__seg {
   fill: none;
-  stroke: #fff;
-  stroke-width: 74;
+  stroke: var(--red);
   stroke-linecap: butt;
   stroke-linejoin: round;
   stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
 }
+.draw__seg { stroke-dashoffset: 1; }
+.hdraw__seg { stroke-dashoffset: 0; }
+.draw__seg--curve, .hdraw__seg--curve { stroke-width: 84; }
+.draw__seg--rise, .hdraw__seg--rise { stroke-width: 68; }
+.draw__arm, .hdraw__arm { stroke-width: 70; }
 .mark-fill { fill: var(--red); }
 /* A solid copy of the mark covers the joins once it has been painted. */
 .is-painting .mark-solid { visibility: hidden; }
@@ -140,15 +144,6 @@ html:not(.js) .loader { display: none; }
 }
 /* Hover or keyboard focus repaints the symbol, then slides out the full
    name (js/main.js adds .is-expanded); an open menu shows it too. */
-.hbrush {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 74;
-  stroke-linecap: butt;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 0;
-}
 .brand.is-expanded .brand__word,
 .navbox.is-open .brand__word { width: calc(var(--h) * 1243 / 389); }
 .brand.is-expanded .brand__word svg,
