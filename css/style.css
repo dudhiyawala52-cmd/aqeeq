@@ -57,7 +57,7 @@ html:not(.js) .loader { display: none; }
 .draw__seg { stroke-dashoffset: 1; }
 .hdraw__seg { stroke-dashoffset: 0; }
 .draw__seg--curve, .hdraw__seg--curve { stroke-width: 84; }
-.draw__seg--rise, .hdraw__seg--rise { stroke-width: 68; }
+.draw__seg--rise, .hdraw__seg--rise { stroke-width: 60; } /* the diagonal's own width */
 .draw__arm, .hdraw__arm { stroke-width: 70; }
 .mark-fill { fill: var(--red); }
 /* A solid copy of the mark covers the joins once it has been painted. */
