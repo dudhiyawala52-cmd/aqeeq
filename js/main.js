@@ -9,12 +9,60 @@
   const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
   const EASE_IN_OUT = 'cubic-bezier(0.76, 0, 0.24, 1)';
 
+  // ---------- Hero: split text into lines for the reveal ----------
+  const hero = document.querySelector('.hero');
+  const splitEls = [...document.querySelectorAll('[data-split]')];
+  splitEls.forEach(el => { el.dataset.text = el.innerHTML; });
+
+  // Wrap each rendered line in a mask so it can rise into view.
+  function splitLines(el, startIndex, delay) {
+    el.innerHTML = el.dataset.text;
+    const words = el.innerHTML.trim().split(/\s+/);
+    el.innerHTML = words.map(w => `<span class="w">${w}</span>`).join(' ');
+    const lines = [];
+    let top = null;
+    el.querySelectorAll('.w').forEach(w => {
+      if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; }
+      lines[lines.length - 1].push(w.innerHTML);
+    });
+    el.innerHTML = lines.map((l, i) =>
+      `<span class="line"><span class="line__inner" style="--i:${startIndex + i};--d:${delay}ms">${l.join(' ')}</span></span>`
+    ).join('');
+    el.classList.add('is-split');
+    return lines.length;
+  }
+  function splitAll() {
+    const n = splitLines(splitEls[0], 0, 0);
+    // The intro follows a beat after the headline.
+    splitEls.slice(1).forEach(el => splitLines(el, 0, 380 + n * 40));
+  }
+  const fontsReady = (document.fonts ? document.fonts.ready : Promise.resolve()).then(splitAll);
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(splitAll, 150);
+  });
+
+  // ---------- Hero: switch the full-screen background ----------
+  const slides = [...document.querySelectorAll('.hero__slide')];
+  function startSlides() {
+    if (reduceMotion || slides.length < 2) return;
+    let current = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      slides[current].classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('is-active');
+    }, 5000);
+  }
+
   function revealPage() {
     body.classList.remove('is-loading');
     loader.remove();
-    document.querySelectorAll('.reveal').forEach((el, i) => {
-      setTimeout(() => el.classList.add('is-in'), 90 * i);
-    });
+    fontsReady.then(() => requestAnimationFrame(() => {
+      hero.classList.add('is-in');
+      setTimeout(startSlides, 3000);
+    }));
   }
 
   // Draw the red "a" as one continuous movement: in along the bottom,
@@ -118,10 +166,13 @@
 
   // ---------- Header logo: hover repaints the symbol, then shows the name ----------
   const brand = document.getElementById('brand');
+  const navbox = document.getElementById('navbox');
   const brandMark = brand.querySelector('.brand__mark');
   let hoverRun = 0;
 
   async function brandEnter() {
+    // With the menu open the full logo is already showing: leave it be.
+    if (navbox.classList.contains('is-open')) return;
     const run = ++hoverRun;
     brand.classList.remove('is-expanded');
     if (reduceMotion) { brand.classList.add('is-expanded'); return; }
@@ -134,6 +185,7 @@
     if (run === hoverRun) brand.classList.add('is-expanded');
   }
   function brandLeave() {
+    if (navbox.classList.contains('is-open')) return;
     hoverRun++;
     clearMark(brandMark);
     brand.classList.remove('is-expanded', 'is-painting');
@@ -157,7 +209,6 @@
   });
 
   // ---------- Header: menu ----------
-  const navbox = document.getElementById('navbox');
   const menuBtn = document.getElementById('menuBtn');
   const panel = document.getElementById('navPanel');
 
@@ -168,6 +219,7 @@
     panel.inert = !open;
     body.classList.toggle('menu-open', open);
     if (!open && story.classList.contains('is-playing')) storyVideo.pause();
+    if (!open && !brand.matches(':hover')) brandLeave();
   }
   menuBtn.addEventListener('click', () => setMenu(!navbox.classList.contains('is-open')));
   panel.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
