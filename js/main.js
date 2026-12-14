@@ -17,6 +17,34 @@
     });
   }
 
+  // Paint the red "a" as one continuous movement: in along the bottom,
+  // round the curve, up the diagonal, and straight on into the two arms
+  // opening out from the tip. One easing runs across the whole distance,
+  // so the speed never drops between the stroke and the arms.
+  function paintMark(bodyEl, armEls, duration, isCancelled = () => false) {
+    const bodyLen = bodyEl.getTotalLength();
+    const armLen = 243; // the longer arm's visible length, in logo units
+    const total = bodyLen + armLen;
+    const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const set = d => {
+      bodyEl.style.strokeDashoffset = String(1 - Math.min(d, bodyLen) / bodyLen);
+      const arm = String(1 - Math.max(0, d - bodyLen) / armLen);
+      armEls.forEach(el => { el.style.strokeDashoffset = arm; });
+    };
+    set(0);
+    return new Promise((resolve, reject) => {
+      const t0 = performance.now();
+      const step = now => {
+        if (isCancelled()) { reject(new Error('cancelled')); return; }
+        const t = Math.min(1, (now - t0) / duration);
+        set(ease(t) * total);
+        if (t < 1) requestAnimationFrame(step);
+        else resolve();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
   function animate(el, keyframes, options) {
     return el.animate(keyframes, { fill: 'forwards', ...options }).finished;
   }
@@ -33,10 +61,8 @@
 
     // 1. The "a" is painted in one stroke: in along the bottom, round the
     //    curve and up the diagonal; then the arrow's two arms open out.
-    const paint = (el, duration, easing, delay = 0) =>
-      animate(el, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration, easing, delay });
-    await paint(brushBody, 1000, 'cubic-bezier(0.65, 0, 0.35, 1)', 250);
-    await Promise.all(brushArms.map(arm => paint(arm, 520, EASE_OUT)));
+    await new Promise(r => setTimeout(r, 250));
+    await paintMark(brushBody, brushArms, 1500);
     loaderLogo.classList.remove('is-painting');
     await new Promise(r => setTimeout(r, 150));
 
@@ -87,32 +113,21 @@
   const hBody = brand.querySelector('.hbrush--body');
   const hArms = [...brand.querySelectorAll('.hbrush--arm')];
   let hoverRun = 0;
-  let hoverAnims = [];
 
   async function brandEnter() {
     const run = ++hoverRun;
-    hoverAnims.forEach(a => a.cancel());
     brand.classList.remove('is-expanded');
     if (reduceMotion) { brand.classList.add('is-expanded'); return; }
-    // Hide all of the symbol, then paint it back in.
-    [hBody, ...hArms].forEach(el => { el.style.strokeDashoffset = '1'; });
+    // Hide the symbol, then paint it back in the same continuous movement.
     brand.classList.add('is-painting');
-    const stroke = (el, duration, easing) => {
-      const a = el.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration, easing });
-      hoverAnims.push(a);
-      return a.finished.then(() => { el.style.strokeDashoffset = ''; });
-    };
     try {
-      await stroke(hBody, 420, 'cubic-bezier(0.65, 0, 0.35, 1)');
-      await Promise.all(hArms.map(arm => stroke(arm, 220, EASE_OUT)));
+      await paintMark(hBody, hArms, 650, () => run !== hoverRun);
     } catch (e) { return; } // cancelled by a newer hover or by leaving
     brand.classList.remove('is-painting');
     if (run === hoverRun) brand.classList.add('is-expanded');
   }
   function brandLeave() {
     hoverRun++;
-    hoverAnims.forEach(a => a.cancel());
-    hoverAnims = [];
     [hBody, ...hArms].forEach(el => { el.style.strokeDashoffset = ''; });
     brand.classList.remove('is-expanded', 'is-painting');
   }
