@@ -18,9 +18,9 @@
   --fs-s: 15px;                          /* small: menu, labels, contact */
   --fs-m: 17px;                          /* body, intro text, card titles */
   --fs-l: clamp(28px, 3vw, 40px);        /* section titles, menu links */
-  --fs-xl: clamp(42px, 6.3vw, 112px);    /* hero headline */
-  --track-xl: -0.04em; --track-l: -0.02em;
-  --lh-xl: 0.94; --lh-l: 1.04; --lh-body: 1.5;
+  --fs-xl: clamp(42px, 7vw, 124px);    /* hero headline */
+  --track-xl: 0em; --track-l: 0.005em;   /* Bueno is already tightly spaced */
+  --lh-xl: 0.92; --lh-l: 1.04; --lh-body: 1.5;
   --pad: clamp(20px, 3.4vw, 48px);       /* page gutter */
 
   --section-space: clamp(96px, 12vw, 180px); /* breathing room between sections */
@@ -42,7 +42,7 @@ body.is-loading { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4 {
   font-family: var(--font-title);
-  font-weight: 500;
+  font-weight: 700;
   font-style: normal;
   text-wrap: balance;
 }
@@ -307,7 +307,7 @@ body.menu-open .navbox { background: var(--white); width: min(100%, 980px); }
   padding: 0.55rem 0;
   font-family: var(--font-title);
   font-size: var(--fs-l);
-  font-weight: 500;
+  font-weight: 700;
   line-height: var(--lh-l);
   letter-spacing: var(--track-l);
   transition: color 0.2s, transform 0.3s var(--ease-out);
@@ -390,7 +390,7 @@ body.menu-open .navbox { background: var(--white); width: min(100%, 980px); }
   padding: 0 var(--pad) var(--pad);
 }
 .hero__title {
-  max-width: 15ch;
+  max-width: 7.6em; /* widest line, "measurable growth.", sets four even lines */
   margin: 0;
   font-size: var(--fs-xl);
   line-height: var(--lh-xl);
@@ -435,11 +435,14 @@ body.menu-open .navbox { background: var(--white); width: min(100%, 980px); }
 .btn--light:hover { background: var(--red); color: var(--white); }
 
 /* ---------- Small screens ---------- */
+@media (max-width: 1024px) and (max-aspect-ratio: 1/1), (max-width: 720px) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 1.5rem; }
+  .hero__aside { max-width: 40ch; padding-bottom: 0; }
+}
+
 @media (max-width: 720px) {
   .navbox__body { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-  .hero__inner { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 1.5rem; }
-  .hero__title { max-width: none; }
-  .hero__aside { max-width: 40ch; padding-bottom: 0; }
+
   .story { aspect-ratio: 16 / 9; }
 }
 
