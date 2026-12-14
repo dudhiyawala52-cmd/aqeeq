@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aqeeq — Digital agency in Dubai</title>
-  <meta name="claude:search" content="Website redesign preview for a digital agency: an animated logo loader where the red arrow mark draws itself and the wordmark rises in, then flies into a floating header box, where only the symbol stays centred and hovering it slides out the full name. The header hides on scroll and expands into a wide menu with large links, an Our story video card and social media icons. Below, a large left-aligned headline on an off-white ground; a thin red growth line underlines the last word, then climbs like a rising chart through service points to the red arrow symbol.">
+  <meta name="claude:search" content="Website redesign preview for a digital agency: an animated logo loader where the red arrow mark draws itself and the wordmark rises in, then flies into a floating header box, where only the symbol stays centred and hovering it slides out the full name. The header hides on scroll and expands into a wide menu with large links, an Our story video card and social media icons. Below sits a large centred hero headline on an off-white ground.">
   <meta name="description" content="Aqeeq builds digital experiences that turn ideas into measurable growth: branding, web design, SEO, Google Ads, social media and AI automation.">
   <link rel="icon" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,33 +89,22 @@
   </header>
 
   <main>
-    <section class="hero" id="hero">
-      <svg class="growth" id="growth" aria-hidden="true">
-        <path class="growth__line" id="growthLine"/>
-        <g id="growthDots"></g>
-      </svg>
-      <svg class="growth__mark" id="growthMark" viewBox="0 0 250 320" aria-hidden="true"><path d="M87.3,308.5C60.2,304.3 37.4,292.6 22.9,275.6C-2.9,245.3 -6.2,196.1 15.2,160.7C24.0,146.1 30.3,140.7 80.1,106.0C105.3,88.3 126.2,73.4 126.6,72.9C126.9,72.4 105.5,72.0 73.1,72.0L19.0,72.0L19.0,39.5L19.0,6.9L110.2,7.2C211.9,7.6 205.2,7.1 218.6,14.6C231.5,21.7 240.8,33.0 245.8,47.5L248.5,55.5L248.8,150.2L249.1,245.0L216.5,245.0L184.0,245.0L183.9,186.2C183.8,129.9 183.3,108.9 181.8,107.5C181.1,106.8 75.1,180.6 70.2,185.3C68.4,187.1 65.4,191.4 63.7,195.0C60.9,200.7 60.5,202.4 60.5,210.0C60.5,217.1 61.0,219.5 63.2,224.2C66.6,231.4 73.5,238.4 80.8,241.8L86.5,244.5L135.0,245.0L183.5,245.5L183.8,277.8L184.0,310.0L139.8,309.9C109.1,309.8 93.0,309.4 87.3,308.5Z"/></svg>
-      <ul class="nodes" id="nodes" aria-label="What we do"></ul>
-
-      <div class="hero__copy" id="heroCopy">
-        <p class="hero__kicker reveal">Digital agency · Dubai, UAE</p>
-        <h1 class="hero__title">
-          <span class="ln"><span>Building digital</span></span>
-          <span class="ln"><span>experiences that</span></span>
-          <span class="ln"><span>turn ideas into</span></span>
-          <span class="ln"><span>measurable <em id="growthWord">growth.</em></span></span>
-        </h1>
-        <p class="hero__sub reveal">From branding and web design to SEO, paid advertising and AI-powered marketing, we create work that doesn’t just look impressive. It delivers real business results.</p>
-        <div class="hero__actions reveal">
-          <a class="btn btn--dark magnet" href="#contact">Start your project</a>
-          <a class="btn btn--ghost magnet" href="#about">Discover our story</a>
-        </div>
+    <section class="hero">
+      <p class="hero__kicker reveal">Branding · Web Design · SEO · Google Ads · Social Media · AI Automation</p>
+      <h1 class="hero__title reveal">Building digital experiences that turn ideas into measurable growth.</h1>
+      <p class="hero__sub reveal">From branding and web design to SEO, paid advertising and AI-powered marketing, we create work that doesn’t just look impressive. It delivers real business results.</p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--dark" href="#contact">Start your project</a>
+        <a class="btn btn--ghost" href="#about">Discover our story</a>
       </div>
+    </section>
+
+    <!-- Spacer so the hide-on-scroll header can be tried out -->
+    <section class="placeholder" id="services">
+      <p>Next sections go here.</p>
     </section>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/hero.js"></script>
 </body>
 </html>
