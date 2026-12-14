@@ -37,6 +37,7 @@
       animate(el, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration, easing, delay });
     await paint(brushBody, 1000, 'cubic-bezier(0.65, 0, 0.35, 1)', 250);
     await Promise.all(brushArms.map(arm => paint(arm, 520, EASE_OUT)));
+    loaderLogo.classList.remove('is-painting');
     await new Promise(r => setTimeout(r, 150));
 
     // 2. The logo slides to centre while "qeeq" rises in, letter by letter.
@@ -95,6 +96,7 @@
     if (reduceMotion) { brand.classList.add('is-expanded'); return; }
     // Hide all of the symbol, then paint it back in.
     [hBody, ...hArms].forEach(el => { el.style.strokeDashoffset = '1'; });
+    brand.classList.add('is-painting');
     const stroke = (el, duration, easing) => {
       const a = el.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration, easing });
       hoverAnims.push(a);
@@ -104,6 +106,7 @@
       await stroke(hBody, 420, 'cubic-bezier(0.65, 0, 0.35, 1)');
       await Promise.all(hArms.map(arm => stroke(arm, 220, EASE_OUT)));
     } catch (e) { return; } // cancelled by a newer hover or by leaving
+    brand.classList.remove('is-painting');
     if (run === hoverRun) brand.classList.add('is-expanded');
   }
   function brandLeave() {
@@ -111,7 +114,7 @@
     hoverAnims.forEach(a => a.cancel());
     hoverAnims = [];
     [hBody, ...hArms].forEach(el => { el.style.strokeDashoffset = ''; });
-    brand.classList.remove('is-expanded');
+    brand.classList.remove('is-expanded', 'is-painting');
   }
   brand.addEventListener('mouseenter', brandEnter);
   brand.addEventListener('mouseleave', brandLeave);

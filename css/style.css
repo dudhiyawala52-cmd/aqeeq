@@ -56,6 +56,8 @@ html:not(.js) .loader { display: none; }
   stroke-dashoffset: 1;
 }
 .mark-fill { fill: var(--red); }
+/* A solid copy of the mark covers the joins once it has been painted. */
+.is-painting .mark-solid { visibility: hidden; }
 .letter { fill: var(--white); transform: translateY(105%); transform-box: view-box; }
 
 /* ---------- Header ---------- */
