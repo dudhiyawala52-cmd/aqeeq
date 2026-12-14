@@ -9,12 +9,26 @@
   const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
   const EASE_IN_OUT = 'cubic-bezier(0.76, 0, 0.24, 1)';
 
+  // ---------- Smooth scrolling (Lenis) ----------
+  const lenis = (window.Lenis && !reduceMotion) ? new window.Lenis({ lerp: 0.09, wheelMultiplier: 1 }) : null;
+  if (lenis) {
+    lenis.stop();
+    const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  window.aqeeq = { lenis, reduceMotion };
+
   function revealPage() {
     body.classList.remove('is-loading');
     loader.remove();
+    if (lenis) lenis.start();
+    document.querySelector('.hero__title')?.classList.add('is-in');
     document.querySelectorAll('.reveal').forEach((el, i) => {
-      setTimeout(() => el.classList.add('is-in'), 90 * i);
+      setTimeout(() => el.classList.add('is-in'), 150 + 110 * i);
     });
+    // Tell the hero it can start drawing the growth line.
+    document.documentElement.dataset.ready = '1';
+    window.dispatchEvent(new Event('aqeeq:ready'));
   }
 
   function animate(el, keyframes, options) {
@@ -103,6 +117,7 @@
     menuBtn.querySelector('.navbox__menu-label').textContent = open ? 'Close' : 'Menu';
     panel.inert = !open;
     body.classList.toggle('menu-open', open);
+    if (lenis) open ? lenis.stop() : lenis.start();
     if (!open && story.classList.contains('is-playing')) storyVideo.pause();
   }
   menuBtn.addEventListener('click', () => setMenu(!navbox.classList.contains('is-open')));
@@ -130,4 +145,21 @@
       ticking = false;
     });
   }, { passive: true });
+
+  // ---------- Buttons lean towards the cursor ----------
+  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.magnet').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.25;
+        const y = (e.clientY - r.top - r.height / 2) * 0.35;
+        el.style.transition = 'transform 0.15s ease-out, background 0.25s, color 0.25s, border-color 0.25s';
+        el.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s, color 0.25s, border-color 0.25s';
+        el.style.transform = '';
+      });
+    });
+  }
 })();
