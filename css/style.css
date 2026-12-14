@@ -94,12 +94,7 @@ html:not(.js) .loader { display: none; }
 .mark-fill { fill: var(--red); }
 .loader__logo path, .brand svg path { fill-rule: evenodd; }
 /* A solid copy of the mark covers the joins once it has been painted. */
-.loader__logo.is-painting .mark-solid { visibility: hidden; }
-/* Header hover: the solid red symbol stays; a lighter tint traces over it,
-   then melts back into the red. */
-.hdraw__seg { stroke: #FF8589; }
-.hdraw { opacity: 0; transition: opacity 0.45s ease; }
-.brand.is-painting .hdraw { opacity: 1; transition: none; }
+.is-painting .mark-solid { visibility: hidden; }
 .letter { fill: var(--white); transform: translateY(105%); transform-box: view-box; }
 
 /* ---------- Header ---------- */
@@ -178,12 +173,16 @@ html:not(.js) .loader { display: none; }
   transform: translateX(-40%);
   transition: transform 0.7s var(--ease-in-out), opacity 0.45s ease;
 }
-/* Hover or keyboard focus repaints the symbol, then slides out the full
-   name (js/main.js adds .is-expanded); an open menu shows it too. */
+/* Hover or keyboard focus redraws the symbol while the full name slides
+   out (js/main.js adds .is-expanded); an open menu shows it too. */
 .brand.is-expanded .brand__word,
 .navbox.is-open .brand__word { width: calc(var(--h) * 1240.5 / 389); }
 .brand.is-expanded .brand__word svg,
 .navbox.is-open .brand__word svg { opacity: 1; transform: none; transition-delay: 0s, 0.1s; }
+/* On hover the name slides on the same 700ms ease-out curve that draws the
+   symbol, so both start and finish together. */
+.brand.is-expanded .brand__word { transition: width 0.7s cubic-bezier(0.33, 1, 0.68, 1); }
+.brand.is-expanded .brand__word svg { transition: transform 0.7s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.4s ease; transition-delay: 0s; }
 .js body.is-loading .brand { visibility: hidden; }
 
 .navbox__cta {
