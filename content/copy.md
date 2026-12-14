@@ -6,8 +6,9 @@
   who happens to be great at marketing, not like a brochure.
 - **Wink first, then the facts.** A short, playful headline, followed by one or two
   plain sentences that say exactly what we do.
-- **Our running joke is the arrow.** The logo points up, and so should everything we
-  touch: rankings, clicks, sales, sales again. "Up" is our favourite word.
+- **Creative first, results quietly behind it.** We sell ideas people notice; the
+  growth (the arrow in our logo) is the happy side effect, not the headline. Talk
+  about attention, character and craft, not numbers and percentages.
 - **Dubai-flavoured, not Dubai-cliché.** Skip "world-class" and "cutting-edge". A
   wink at the heat, the hustle or the traffic is fine; skyscraper metaphors are not.
 - **Short words, short sentences.** If a sentence needs a second comma, it needs a
@@ -19,12 +20,16 @@
 
 ## Hero
 
-**Good looks.
-Better numbers.**
+**Too good to scroll past.**
 
-A Dubai studio for brands that want more than a pretty face. We design it, build it,
-rank it, run the ads and teach it a few AI tricks, so everything points the same
-way: up.
+A Dubai creative studio for brands with something to say. Logos, websites, ads and
+posts so good, people actually stop scrolling. (Then they click. Then they buy.)
+
+Other headline options in the same voice:
+- Brands that refuse to sit still.
+- Loud ideas. Sharp brands.
+- Seriously creative. Rarely serious.
+- Made to be noticed.
 
 Button: **Start something good**
 
@@ -32,7 +37,7 @@ Button: **Start something good**
 
 ## Ticker (scrolling line under the hero)
 
-PRETTY WITH A PURPOSE • NUMBERS THAT GO UP • PRETTY WITH A PURPOSE • NUMBERS THAT GO UP
+PRETTY WITH A PURPOSE • NEVER BEIGE • PRETTY WITH A PURPOSE • NEVER BEIGE
 
 ---
 
