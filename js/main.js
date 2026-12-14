@@ -63,8 +63,8 @@
     const letters = [...loaderLogo.querySelectorAll('.letter')];
 
     // Start with the red "a" mark alone in the centre of the screen.
-    // 124 / 1493 is where the mark's centre sits in the logo's width.
-    const markOffset = (0.5 - 124 / 1493) * 100;
+    // 124.2 / 1495.5 is where the mark's centre sits in the logo's width.
+    const markOffset = (0.5 - 124.2 / 1495.5) * 100;
     loaderLogo.style.transform = `translateX(${markOffset}%)`;
 
     // 1. The "a" is painted in one stroke: in along the bottom, round the
@@ -89,7 +89,7 @@
     //    flies into the centre of the header box.
     const from = loaderLogo.getBoundingClientRect();
     const to = headerMark.getBoundingClientRect();
-    const markWidth = from.width * 250 / 1493;
+    const markWidth = from.width * 250 / 1495.5;
     const scale = to.width / markWidth;
     const dx = to.left - from.left;
     const dy = to.top - from.top;

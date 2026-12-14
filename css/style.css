@@ -57,9 +57,10 @@ html:not(.js) .loader { display: none; }
 .draw__seg { stroke-dashoffset: 1; }
 .hdraw__seg { stroke-dashoffset: 0; }
 .draw__seg--curve, .hdraw__seg--curve { stroke-width: 84; }
-.draw__seg--rise, .hdraw__seg--rise { stroke-width: 60; } /* the diagonal's own width */
+.draw__seg--rise, .hdraw__seg--rise { stroke-width: 62; } /* the diagonal is 58.9 wide; the outline trims the rest */
 .draw__arm, .hdraw__arm { stroke-width: 70; }
 .mark-fill { fill: var(--red); }
+.loader__logo path, .brand svg path, .story__poster path { fill-rule: evenodd; }
 /* A solid copy of the mark covers the joins once it has been painted. */
 .is-painting .mark-solid { visibility: hidden; }
 .letter { fill: var(--white); transform: translateY(105%); transform-box: view-box; }
@@ -136,7 +137,7 @@ html:not(.js) .loader { display: none; }
   transition: width 0.7s var(--ease-in-out);
 }
 .brand__word svg {
-  width: calc(var(--h) * 1243 / 389);
+  width: calc(var(--h) * 1240.5 / 389);
   fill: var(--ink);
   opacity: 0;
   transform: translateX(-40%);
@@ -145,7 +146,7 @@ html:not(.js) .loader { display: none; }
 /* Hover or keyboard focus repaints the symbol, then slides out the full
    name (js/main.js adds .is-expanded); an open menu shows it too. */
 .brand.is-expanded .brand__word,
-.navbox.is-open .brand__word { width: calc(var(--h) * 1243 / 389); }
+.navbox.is-open .brand__word { width: calc(var(--h) * 1240.5 / 389); }
 .brand.is-expanded .brand__word svg,
 .navbox.is-open .brand__word svg { opacity: 1; transform: none; transition-delay: 0s, 0.1s; }
 .js body.is-loading .brand { visibility: hidden; }
