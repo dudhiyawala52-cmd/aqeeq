@@ -87,9 +87,7 @@
           </ul>
           <button class="story" id="story" type="button" aria-label="Play our story">
             <video class="story__video" id="storyVideo" playsinline loop preload="none" data-src=""></video>
-            <span class="story__poster" aria-hidden="true">
-              <svg viewBox="0 0 250 389"><path d="M35.01 136.70C17.58 150.95 5.32 171.31 1.54 194.52C-7.38 248.86 21.65 310.61 111.71 310.61L183.10 310.61L183.10 245.36L248.35 245.36L248.29 144.99L248.30 144.99L248.30 64.33C248.30 32.63 222.36 6.70 190.67 6.70L131.60 6.70L124.03 6.70L18.06 6.70L18.06 71.95L127.48 71.95L46.56 128.60L35.01 136.70ZM183.10 245.36L181.06 245.36L94.76 245.36C75.15 245.36 59.26 229.47 59.26 209.86C59.26 199.24 63.93 189.71 71.32 183.20C73.29 181.47 75.45 179.95 77.77 178.69L146.31 130.70L181.88 105.79L181.74 103.69L183.10 125.00L183.10 245.36Z"/></svg>
-            </span>
+            <img class="story__poster" src="assets/photos/story-poster.jpg" alt="" width="720" height="918" loading="lazy" decoding="async">
             <span class="story__pill"><span class="story__play" aria-hidden="true"></span>Our story</span>
           </button>
           </div>
@@ -113,19 +111,13 @@
 
   <main>
     <section class="hero">
-      <p class="hero__kicker reveal">Branding · Web Design · SEO · Google Ads · Social Media · AI Automation</p>
       <h1 class="hero__title reveal">Building digital experiences that turn ideas into measurable growth.</h1>
-      <p class="hero__sub reveal">From branding and web design to SEO, paid advertising and AI-powered marketing, we create work that doesn’t just look impressive. It delivers real business results.</p>
+      <p class="hero__sub reveal">From branding and web design to SEO, paid advertising and <span class="nowrap">AI-powered</span> marketing, we create work that doesn’t just look impressive. It delivers real business results.</p>
       <div class="hero__actions reveal">
         <a class="btn btn--dark" href="#contact">Start your project</a>
-        <a class="btn btn--ghost" href="#about">Discover our story</a>
       </div>
     </section>
 
-    <!-- Spacer so the hide-on-scroll header can be tried out -->
-    <section class="placeholder" id="services">
-      <p>Next sections go here.</p>
-    </section>
   </main>
 
   <script src="js/main.js"></script>

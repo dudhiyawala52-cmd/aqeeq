@@ -1,7 +1,9 @@
-/* Greed Standard (Displaay). Font files live in /fonts and are NOT committed: licence forbids public hosting. */
+/* Greed (Displaay). Narrow cut for titles, Standard cut for body text.
+   Font files live in /fonts and are NOT committed: the licence forbids public hosting. */
+@font-face{font-family:"Greed Narrow";src:url("../fonts/GreedNarrow-TRIAL-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Greed Narrow";src:url("../fonts/GreedNarrow-TRIAL-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Greed";src:url("../fonts/GreedStandard-TRIAL-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Greed";src:url("../fonts/GreedStandard-TRIAL-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Greed";src:url("../fonts/GreedStandard-TRIAL-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
 /**
  * Design tokens
  * Based on the supplied design system (design-tokens_10.css).
@@ -46,7 +48,7 @@
   /* "Greed" is a licensed font: add its files with @font-face and it takes
      over; until then the free Inter Tight stands in. */
   --font-primary: "Greed", "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-secondary: "GreedStd", "Inter Tight", system-ui, sans-serif;
+  --font-secondary: "Greed Narrow", "Greed", "Inter Tight", system-ui, sans-serif;
   --font-font-3: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* Font sizes */
