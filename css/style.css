@@ -425,26 +425,14 @@ body.menu-open .navbox { background: var(--white); width: min(100%, 980px); }
 }
 .nowrap { white-space: nowrap; }
 
-/* ---------- Journey: scenes scroll right to left, the rider swaps vehicle (rough draft) ---------- */
+/* ---------- Hero art: one static illustration behind the text ---------- */
 .hero__inner { align-items: start; padding-top: calc(var(--pad) + 96px); }
-.journey { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
-.journey__strip { position: absolute; top: 0; left: 0; height: 100%; display: flex; will-change: transform; }
-.journey__strip img { height: 100%; width: auto; max-width: none; display: block; flex: none; }
-.journey__rider { position: absolute; left: 50%; bottom: 0; height: 100%; width: 0; }
-.journey__rider img {
-  position: absolute; left: 0; max-width: none; width: auto;
-  transform: translateX(-50%); opacity: 0; transition: opacity .25s;
-  animation: ride-bob 0.9s ease-in-out infinite alternate;
+.hero__art {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 100%;
 }
-.journey__rider img.is-on { opacity: 1; }
-.journey__rider [data-ride="board"] { height: 54.3%; bottom: 11.6%; }
-.journey__rider [data-ride="bike"]  { height: 49.9%; bottom: 10.4%; }
-.journey__rider [data-ride="taxi"]  { height: 52.4%; bottom: 10.3%; }
-.journey__rider.is-hop img.is-on { animation: ride-hop .45s cubic-bezier(.3,1.4,.5,1); }
-@keyframes ride-bob { to { margin-bottom: -6px; } }
-@keyframes ride-hop { 0% { margin-bottom: 0; } 40% { margin-bottom: 60px; } 100% { margin-bottom: 0; } }
-@media (prefers-reduced-motion: reduce) { .journey__rider img { animation: none; } }
 @media (max-width: 1024px) and (max-aspect-ratio: 1/1), (max-width: 720px) {
   .hero__inner { align-content: start; }
-  .journey { top: auto; height: 50%; }
+  .hero__art { inset: auto 0 0; height: 55%; }
 }

@@ -233,31 +233,4 @@
     });
   }, { passive: true });
 
-  /* Journey hero (rough draft): scenes drift right to left, the rider swaps ride per scene */
-  (() => {
-    const strip = document.querySelector('.journey__strip');
-    const rider = document.querySelector('.journey__rider');
-    if (!strip || !rider) return;
-    const rides = ['board', 'board', 'bike', 'taxi'];
-    const imgs = [...rider.querySelectorAll('img')];
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let x = 0, last = performance.now(), current = 'board';
-    const tick = (t) => {
-      const dt = Math.min(t - last, 50) / 1000; last = t;
-      const w = strip.firstElementChild.getBoundingClientRect().width;
-      if (w) {
-        if (!reduce) x = (x + dt * w / 7) % (w * 4);           // one scene every ~7s
-        strip.style.transform = `translate3d(${-x}px,0,0)`;
-        const riderX = strip.parentElement.clientWidth / 2 + x; // rider position on the strip
-        const ride = rides[Math.floor(riderX / w) % 4];
-        if (ride !== current) {
-          current = ride;
-          imgs.forEach(i => i.classList.toggle('is-on', i.dataset.ride === ride));
-          rider.classList.remove('is-hop'); void rider.offsetWidth; rider.classList.add('is-hop');
-        }
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  })();
 })();
