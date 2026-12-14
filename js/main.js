@@ -176,13 +176,13 @@
     const run = ++hoverRun;
     brand.classList.remove('is-expanded');
     if (reduceMotion) { brand.classList.add('is-expanded'); return; }
-    // Hide the symbol, then paint it back in the same continuous movement.
-    brand.classList.add('is-painting');
+    // Repaint the symbol and slide the name out at the same moment. Both
+    // take 700ms with the same ease-in-out, so they finish together.
+    brand.classList.add('is-painting', 'is-expanded');
     try {
-      await paintMark(brandMark, () => run !== hoverRun, 650);
+      await paintMark(brandMark, () => run !== hoverRun, 700);
     } catch (e) { return; } // cancelled by a newer hover or by leaving
     brand.classList.remove('is-painting');
-    if (run === hoverRun) brand.classList.add('is-expanded');
   }
   function brandLeave() {
     if (navbox.classList.contains('is-open')) return;
