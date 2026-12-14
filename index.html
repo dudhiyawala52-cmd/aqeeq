@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aqeeq — Digital agency in Dubai</title>
-  <meta name="claude:search" content="Website redesign preview for a digital agency: an animated logo loader where the red arrow mark draws itself and the wordmark rises in, then flies into a floating, centred header box. The header hides on scroll and expands into a menu with social media links. Below sits a large centred hero headline on an off-white ground.">
+  <meta name="claude:search" content="Website redesign preview for a digital agency: an animated logo loader where the red arrow mark draws itself and the wordmark rises in, then flies into a floating header box, where only the symbol stays centred and clicking it slides out the full name. The header hides on scroll and expands into a menu with social media links. Below sits a large centred hero headline on an off-white ground.">
   <meta name="description" content="Aqeeq builds digital experiences that turn ideas into measurable growth: branding, web design, SEO, Google Ads, social media and AI automation.">
   <link rel="icon" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,12 +33,9 @@
     </svg>
   </div>
 
-  <header class="site-header" id="siteHeader">
-    <div class="topbar">
-      <span>Digital agency based in Dubai, UAE.</span>
-      <a href="#contact">Start your project <span aria-hidden="true">→</span></a>
-    </div>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
 
+  <header class="site-header" id="siteHeader">
     <div class="navbox-wrap">
       <nav class="navbox" id="navbox" aria-label="Main">
         <div class="navbox__bar">
@@ -47,9 +44,10 @@
             <span class="navbox__menu-label">Menu</span>
           </button>
 
-          <a class="navbox__logo" id="headerLogo" href="#" aria-label="Aqeeq home">
-            <img src="assets/logo.svg" alt="Aqeeq" width="1493" height="389">
-          </a>
+          <button class="brand" id="brand" type="button" aria-expanded="false" aria-label="Aqeeq: show full name">
+            <svg class="brand__mark" viewBox="0 0 250 389" aria-hidden="true"><path d="M87.3,308.5C60.2,304.3 37.4,292.6 22.9,275.6C-2.9,245.3 -6.2,196.1 15.2,160.7C24.0,146.1 30.3,140.7 80.1,106.0C105.3,88.3 126.2,73.4 126.6,72.9C126.9,72.4 105.5,72.0 73.1,72.0L19.0,72.0L19.0,39.5L19.0,6.9L110.2,7.2C211.9,7.6 205.2,7.1 218.6,14.6C231.5,21.7 240.8,33.0 245.8,47.5L248.5,55.5L248.8,150.2L249.1,245.0L216.5,245.0L184.0,245.0L183.9,186.2C183.8,129.9 183.3,108.9 181.8,107.5C181.1,106.8 75.1,180.6 70.2,185.3C68.4,187.1 65.4,191.4 63.7,195.0C60.9,200.7 60.5,202.4 60.5,210.0C60.5,217.1 61.0,219.5 63.2,224.2C66.6,231.4 73.5,238.4 80.8,241.8L86.5,244.5L135.0,245.0L183.5,245.5L183.8,277.8L184.0,310.0L139.8,309.9C109.1,309.8 93.0,309.4 87.3,308.5Z"/></svg>
+            <span class="brand__word" aria-hidden="true"><svg viewBox="250 0 1243 389"><path d="M522.0,322.8L522.0,257.5L515.2,264.9C493.4,289.0 464.8,301.1 429.5,301.1C374.6,301.1 332.3,274.9 307.9,225.9C280.5,170.8 285.6,100.3 320.5,53.9C338.8,29.5 365.4,12.4 397.9,4.2C407.5,1.8 410.3,1.5 427.0,1.5C441.4,1.5 447.1,1.9 452.9,3.3C478.3,9.5 509.0,27.0 519.7,41.5L521.9,44.5L522.0,25.8L522.0,7.0L553.3,7.0L584.7,7.0L585.3,146.7C585.7,223.5 586.0,309.2 586.0,337.2L586.0,388.0L554.0,388.0L522.0,388.0L522.0,322.8ZM448.8,242.9C467.7,240.8 480.3,234.7 493.7,221.3C509.5,205.4 516.0,194.3 519.4,177.0C524.1,153.0 521.5,125.7 512.5,106.4C502.0,83.5 483.5,68.3 458.6,61.8C447.5,58.9 426.7,58.7 416.5,61.4C384.1,70.0 360.9,97.7 356.0,133.7C354.2,146.7 355.2,170.1 357.9,180.5C360.6,190.7 368.6,207.0 374.2,213.6C388.3,230.3 409.5,241.3 431.5,243.3C433.7,243.5 436.3,243.7 437.3,243.8C438.3,243.9 443.4,243.5 448.8,242.9ZM742.0,302.9C706.0,298.9 677.6,286.6 655.1,265.5C624.5,236.6 610.1,194.3 613.2,141.9C616.3,87.5 645.5,43.0 693.4,19.5C718.6,7.2 743.8,2.2 775.4,3.3C799.2,4.1 816.5,7.8 832.2,15.5C842.4,20.6 847.7,24.5 857.0,34.0C875.0,52.3 883.0,73.2 881.7,99.0C881.3,105.3 880.4,113.2 879.5,116.5C874.6,134.9 861.3,152.3 842.7,164.9C825.7,176.5 790.4,188.5 757.5,193.9C740.3,196.7 729.0,197.9 708.1,199.0C698.0,199.5 689.6,200.1 689.3,200.4C689.0,200.6 690.5,204.1 692.6,208.2C699.4,221.1 711.4,231.2 726.4,236.7C748.3,244.7 784.1,244.1 811.0,235.3C820.6,232.2 836.7,224.4 844.6,219.1C848.0,216.8 851.1,215.0 851.6,215.1C852.6,215.1 887.5,260.7 887.5,262.0C887.5,262.4 884.5,265.3 880.8,268.3C855.5,289.0 828.9,299.1 789.6,302.9C777.0,304.2 753.0,304.1 742.0,302.9ZM718.0,148.9C759.0,146.2 787.1,138.5 800.0,126.4C817.3,110.2 815.6,79.8 796.8,69.0C787.3,63.6 782.1,62.5 765.0,62.5C751.8,62.5 748.3,62.8 741.6,64.8C728.0,68.7 718.7,74.3 708.5,84.5C696.1,96.9 690.3,107.2 686.0,124.8C684.0,132.5 681.8,148.9 682.6,150.1C683.0,150.8 696.1,150.4 718.0,148.9ZM1035.0,302.5C968.7,294.2 924.6,254.9 912.0,193.0C906.1,163.9 907.7,127.9 916.2,102.0C931.5,55.0 971.9,19.5 1024.3,7.1C1048.8,1.2 1086.2,1.9 1109.6,8.5C1142.3,17.8 1167.0,41.9 1175.2,72.5C1178.3,84.2 1178.3,105.4 1175.2,116.4C1170.9,131.6 1164.8,141.4 1152.0,153.9C1126.8,178.7 1071.6,195.5 1004.6,198.9C994.3,199.5 985.6,200.1 985.3,200.3C985.1,200.6 986.5,204.1 988.6,208.1C994.7,220.4 1006.5,230.7 1020.5,236.1C1037.9,242.8 1068.2,244.3 1090.8,239.5C1107.5,236.0 1125.8,228.5 1139.5,219.6C1143.3,217.1 1146.8,215.0 1147.2,215.0C1148.0,215.0 1184.4,262.0 1183.8,262.4C1183.7,262.5 1180.8,264.9 1177.5,267.7C1166.6,276.9 1151.7,285.8 1138.3,291.3C1112.0,302.0 1068.6,306.7 1035.0,302.5ZM1014.0,148.9C1077.0,144.6 1104.3,131.0 1107.5,102.3C1108.3,95.6 1106.8,86.5 1103.9,80.8C1100.1,73.3 1092.7,67.8 1082.1,64.3C1075.0,62.0 1054.1,61.5 1044.4,63.3C1008.9,70.0 985.1,96.8 979.5,136.5C977.2,152.3 976.3,150.9 988.2,150.4C993.9,150.2 1005.5,149.5 1014.0,148.9ZM1428.9,354.8C1428.8,336.5 1428.5,307.2 1428.1,289.8L1427.5,258.1L1422.5,264.0C1400.2,290.4 1365.5,303.6 1325.4,300.8C1300.4,299.1 1279.0,292.1 1259.7,279.3C1249.8,272.7 1232.7,255.4 1225.3,244.5C1208.0,218.9 1198.6,189.4 1197.3,157.0C1194.8,92.6 1223.9,39.2 1274.7,14.9C1285.8,9.6 1301.5,4.5 1312.5,2.6C1322.7,0.8 1342.1,0.5 1352.4,2.0C1375.1,5.3 1409.0,22.3 1422.4,37.1L1428.0,43.3L1428.2,25.4L1428.5,7.5L1460.2,7.2L1492.0,7.0L1492.0,197.5L1492.0,388.0L1460.5,388.0L1429.0,388.0L1428.9,354.8ZM1367.0,240.9C1381.4,237.3 1388.1,233.1 1401.5,219.6C1417.9,203.0 1423.2,193.4 1426.5,174.3C1428.4,163.4 1428.4,141.7 1426.5,130.9C1419.1,88.3 1389.5,61.5 1347.5,59.3C1322.7,58.0 1301.9,66.5 1285.0,84.8C1267.2,103.9 1259.0,131.5 1261.9,163.0C1265.6,203.7 1288.1,231.5 1324.9,241.0C1337.4,244.3 1353.7,244.2 1367.0,240.9Z"/></svg></span>
+          </button>
 
           <a class="navbox__cta" href="#contact">Let’s talk</a>
         </div>
@@ -63,15 +61,17 @@
             <li><a href="#about">About</a></li>
             <li><a href="#insights">Insights</a></li>
           </ul>
-          <ul class="navbox__social" aria-label="Social media">
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
-            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
-          </ul>
-          <div class="navbox__contact">
-            <a href="tel:+971552963693">+971 55 296 3693</a>
-            <a href="mailto:hello@aadigital.ae">hello@aadigital.ae</a>
+          <div class="navbox__foot">
+            <div class="navbox__contact">
+              <a href="tel:+971552963693">+971 55 296 3693</a>
+              <a href="mailto:hello@aadigital.ae">hello@aadigital.ae</a>
+            </div>
+            <ul class="navbox__social" aria-label="Social media">
+              <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+              <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v3.5h3V21h3.5v-7.5H15l.5-3.5h-3V7.5a1 1 0 0 1 1-1H15z"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/><circle cx="8" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+              <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a></li>
+            </ul>
           </div>
           </div>
         </div>

@@ -3,12 +3,11 @@
   const loader = document.getElementById('loader');
   const loaderBg = document.getElementById('loaderBg');
   const loaderLogo = document.getElementById('loaderLogo');
-  const headerLogo = document.querySelector('#headerLogo img');
+  const headerMark = document.querySelector('#brand .brand__mark');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
   const EASE_IN_OUT = 'cubic-bezier(0.76, 0, 0.24, 1)';
-  const INK = '#2A2928';
 
   function revealPage() {
     body.classList.remove('is-loading');
@@ -49,10 +48,12 @@
     loaderLogo.style.transform = 'none';
     await new Promise(r => setTimeout(r, 350));
 
-    // 3. The dark panel lifts away and the logo flies into the header box.
+    // 3. The dark panel lifts away; the name tucks away and the symbol
+    //    flies into the centre of the header box.
     const from = loaderLogo.getBoundingClientRect();
-    const to = headerLogo.getBoundingClientRect();
-    const scale = to.width / from.width;
+    const to = headerMark.getBoundingClientRect();
+    const markWidth = from.width * 250 / 1493;
+    const scale = to.width / markWidth;
     const dx = to.left - from.left;
     const dy = to.top - from.top;
 
@@ -60,13 +61,14 @@
       [{ transform: 'translate(0, 0) scale(1)' },
        { transform: `translate(${dx}px, ${dy}px) scale(${scale})` }],
       { duration: 1100, easing: EASE_IN_OUT });
-    const recolour = letters.map(letter => animate(letter,
-      [{ fill: '#FFFFFF' }, { fill: INK }], { duration: 700, delay: 250, easing: 'ease-out' }));
+    const tuck = letters.map((letter, i) => animate(letter,
+      [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(105%)', opacity: 0 }],
+      { duration: 500, delay: (letters.length - 1 - i) * 50, easing: EASE_IN_OUT }));
     const lift = animate(loaderBg,
       [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }],
       { duration: 1100, easing: EASE_IN_OUT });
 
-    await Promise.all([flight, lift, ...recolour]);
+    await Promise.all([flight, lift, ...tuck]);
     revealPage();
   }
 
@@ -76,6 +78,15 @@
     const start = () => playLoader().catch(revealPage);
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(start, start);
   }
+
+  // ---------- Header: click the symbol to slide out the full name ----------
+  const brand = document.getElementById('brand');
+  brand.addEventListener('click', () => {
+    const open = !brand.classList.contains('is-open');
+    brand.classList.toggle('is-open', open);
+    brand.setAttribute('aria-expanded', String(open));
+    brand.setAttribute('aria-label', open ? 'Aqeeq: hide full name' : 'Aqeeq: show full name');
+  });
 
   // ---------- Header: menu ----------
   const navbox = document.getElementById('navbox');
@@ -87,6 +98,7 @@
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.querySelector('.navbox__menu-label').textContent = open ? 'Close' : 'Menu';
     panel.inert = !open;
+    body.classList.toggle('menu-open', open);
   }
   menuBtn.addEventListener('click', () => setMenu(!navbox.classList.contains('is-open')));
   panel.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
