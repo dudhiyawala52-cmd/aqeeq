@@ -187,7 +187,7 @@
   function brandLeave() {
     if (navbox.classList.contains('is-open')) return;
     hoverRun++;
-    clearMark(brandMark);
+    // The tint fades out from wherever it got to; the next hover restarts it.
     brand.classList.remove('is-expanded', 'is-painting');
   }
   brand.addEventListener('mouseenter', brandEnter);
