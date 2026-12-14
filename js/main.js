@@ -43,25 +43,11 @@
     resizeTimer = setTimeout(splitAll, 150);
   });
 
-  // ---------- Hero: switch the full-screen background ----------
-  const slides = [...document.querySelectorAll('.hero__slide')];
-  function startSlides() {
-    if (reduceMotion || slides.length < 2) return;
-    let current = 0;
-    setInterval(() => {
-      if (document.hidden) return;
-      slides[current].classList.remove('is-active');
-      current = (current + 1) % slides.length;
-      slides[current].classList.add('is-active');
-    }, 5000);
-  }
-
   function revealPage() {
     body.classList.remove('is-loading');
     loader.remove();
     fontsReady.then(() => requestAnimationFrame(() => {
       hero.classList.add('is-in');
-      setTimeout(startSlides, 3000);
     }));
   }
 

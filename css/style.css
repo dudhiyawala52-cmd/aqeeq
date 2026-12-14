@@ -342,40 +342,15 @@ body.menu-open .navbox { background: var(--white); width: min(100%, 980px); }
   stroke-linecap: round; stroke-linejoin: round;
 }
 
-/* ---------- Hero: full-screen photos, headline left, intro + CTA right ---------- */
+/* ---------- Hero: light background, headline left, intro + CTA right ---------- */
 .hero {
   position: relative;
   height: 100svh;
   min-height: 620px;
   overflow: hidden;
-  color: var(--white);
-  background: var(--night);
+  color: var(--ink);
+  background: var(--paper);
 }
-.hero__media { position: absolute; inset: 0; overflow: hidden; }
-.hero::before { /* fine film grain: hides compression blocks in the photos */
-  content: ""; position: absolute; inset: -50%; z-index: 1; pointer-events: none;
-  opacity: 0.16; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.hero__media::after { /* keeps the text readable on every photo */
-  content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 26%),
-    linear-gradient(0deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.25) 48%, rgba(0,0,0,0) 72%);
-}
-.hero__slide {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: 50% 65%; /* lifts the logo in each photo clear of the text */
-  opacity: 0;
-  transform: scale(1.1);
-  transition: opacity 1.4s var(--ease-in-out), transform 7s cubic-bezier(0.2, 0.6, 0.35, 1);
-}
-.hero__slide.is-active { opacity: 1; transform: scale(1); }
-.js .hero__slide.is-active { transform: scale(1.1); }       /* waits for the loader */
-.js .hero.is-in .hero__slide.is-active { transform: scale(1); }
-
 .hero__inner {
   position: absolute; inset: 0; z-index: 2;
   display: grid;
@@ -396,7 +371,7 @@ body.menu-open .navbox { background: var(--white); width: min(100%, 980px); }
   margin: 0 0 1.75rem;
   font-size: var(--fs-m);
   line-height: var(--lh-body);
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--muted);
 }
 
 /* Line-by-line text reveal (lines are built in js/main.js) */
@@ -443,26 +418,6 @@ body.menu-open .navbox { background: var(--white); width: min(100%, 980px); }
   .brand { --h: 30px; }
   .navbox__social { margin: 0 0 0 -10px; }
   .navbox__cta { padding: 0 0.9rem; }
-}
-
-@media (max-aspect-ratio: 1/1) {
-  .hero__media { bottom: 0; }
-  .hero__slide { object-position: 50% 50%; }
-  .hero__media::after {
-    background:
-      linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 24%),
-      linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 30%, rgba(0,0,0,0) 50%);
-  }
-}
-/* Phones: the text needs the lower half, so the photo sits above it
-   and fades into the dark ground. */
-@media (max-aspect-ratio: 1/1) and (max-width: 720px) {
-  .hero__media { bottom: 30%; }
-  .hero__media::after {
-    background:
-      linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 24%),
-      linear-gradient(0deg, var(--night) 0%, rgba(0,0,0,0) 38%);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
