@@ -79,13 +79,17 @@
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(start, start);
   }
 
-  // ---------- Header: click the symbol to slide out the full name ----------
-  const brand = document.getElementById('brand');
-  brand.addEventListener('click', () => {
-    const open = !brand.classList.contains('is-open');
-    brand.classList.toggle('is-open', open);
-    brand.setAttribute('aria-expanded', String(open));
-    brand.setAttribute('aria-label', open ? 'Aqeeq: hide full name' : 'Aqeeq: show full name');
+  // ---------- Menu: "Our story" video card ----------
+  // Put the video file's path in data-src on #storyVideo to make it play.
+  const story = document.getElementById('story');
+  const storyVideo = document.getElementById('storyVideo');
+  story.addEventListener('click', () => {
+    const src = storyVideo.dataset.src;
+    if (!src) return;
+    if (!storyVideo.src) storyVideo.src = src;
+    story.classList.add('is-playing');
+    storyVideo.controls = true;
+    storyVideo.play().catch(() => {});
   });
 
   // ---------- Header: menu ----------
@@ -99,6 +103,7 @@
     menuBtn.querySelector('.navbox__menu-label').textContent = open ? 'Close' : 'Menu';
     panel.inert = !open;
     body.classList.toggle('menu-open', open);
+    if (!open && story.classList.contains('is-playing')) storyVideo.pause();
   }
   menuBtn.addEventListener('click', () => setMenu(!navbox.classList.contains('is-open')));
   panel.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
