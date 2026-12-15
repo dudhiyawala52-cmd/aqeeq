@@ -9,7 +9,7 @@ footage with an AI video model.
 - The only saturated colour is **Aqeeq red `#E31E24`**: the arrow, badges, pins, bars, play buttons.
 - Everything else is neutral: city in light stone/grey, UI cards in white `#FFFFFF` or ink `#2B2A29`, sky warm off-white `#F8F7F5`.
 - No other brand colours (no Google blue, no Instagram gradient). Platforms are suggested by shapes (search bar, play button, map pin), never logos.
-- Vertical 9:16 master (1080×1920, 24 fps) for Reels/TikTok; a 16:9 crop for the website.
+- **Landscape 16:9 master (1920×1080, 24 fps)** for the website and YouTube. Reels/TikTok get a 9:16 reframe later.
 
 ## Scenes
 
@@ -24,7 +24,7 @@ footage with an AI video model.
 
 | Frames | Time | Camera | What happens |
 |---|---|---|---|
-| 1–40 | 0.0–1.7 s | Low FPV chase, 20 m up, right of the arrow, down Sheikh Zayed Road | Arrow tip draws itself out of the road; lane lines rush past. Search bar with **#1** badge pops in on the left |
+| 1–40 | 0.0–1.7 s | Low FPV chase, 24 m up, off to the right of the arrow, down Sheikh Zayed Road | The red arrow (a notched arrowhead on a thick line, always turned to camera) draws itself out of the road; lane lines rush past. Search bar with **#1** badge pops in on the left |
 | 40–100 | 1.7–4.2 s | Chase continues, arrow climbs-dips-climbs | **+248% REACH** chip pops on the right, the video card pops on the left, the Aqeeq mark sits on a tower crown. Burj Khalifa rises ahead |
 | 100–130 | 4.2–5.4 s | Peels off the road towards the tower | Bar chart and map pin on the rooftops below |
 | 130–205 | 5.4–8.5 s | Orbits outside the tower, looking in at it | The red line wraps Burj Khalifa; NEW LEAD, ROAS 6.2x and 12.4K cards orbit with it |
@@ -35,7 +35,7 @@ footage with an AI video model.
 
 - `scene01_burj_khalifa.py`: builds the whole scene in Blender from code (city, Burj Khalifa, arrow, UI, camera).
 - `scene01_burj_khalifa.blend`: the built scene. Open it in Blender 4.x to tweak.
-- `scene01_preview.mp4`: the greybox render, 540×960. This is what goes into the AI video tool.
+- `scene01_preview.mp4`: the greybox render, 960×540. This is what goes into the AI video tool.
 
 Re-build or render:
 
@@ -49,7 +49,7 @@ blender -b -P production/scene01_burj_khalifa.py -- --render-full
 
 ## From greybox to realistic video (AI)
 
-1. **Render the greybox** at full size (`--render-full`, 1080×1920).
+1. **Render the greybox** at full size (`--render-full`, 1920×1080).
 2. **Cut it into 4–5 s segments** at fast-motion moments (frames 1–100, 100–205, 205–288). AI models hold up best on short clips.
 3. **Prepare reference images** on plain white backgrounds:
    - Burj Khalifa at golden hour

@@ -8,7 +8,7 @@ spirals up Burj Khalifa and shoots out over the spire, heading for the Dubai Fra
 Run (from the repository root):
   blender -b -P production/scene01_burj_khalifa.py -- --save           # build + save .blend
   blender -b -P production/scene01_burj_khalifa.py -- --render-preview # build + render a small preview
-  blender -b -P production/scene01_burj_khalifa.py -- --render-full    # build + render 1080x1920
+  blender -b -P production/scene01_burj_khalifa.py -- --render-full    # build + render 1920x1080 (landscape)
 
 Units are metres. +Y is "north" (towards the Dubai Frame).
 """
@@ -209,18 +209,32 @@ line = bpy.data.objects.new("ArrowLine", cu)
 link(line, C_HERO)
 cu.materials.append(mat("red"))
 
-# Arrow head: a cone riding the tip of the line
-head = cyl("ArrowHead", (0, 0, 0), 7.5, 17, "red", C_HERO, verts=32, r2=0.0)
+# Arrow head: a flat, notched arrowhead (like a chart's "up" arrow) riding the tip of the line.
+# Keyed later, once the camera exists, so its flat face always turns towards the camera.
+def arrowhead(name, size=1.0, thick=3.2):
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    outline = [(0, 19), (14, -7), (0, -1), (-14, -7)]      # tip, wing, notch, wing (forward = +Y)
+    vs = [bm.verts.new((x * size, y * size, -thick / 2)) for x, y in outline]
+    f = bm.faces.new(vs)
+    ext = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, vec=(0, 0, thick), verts=[v for v in ext["geom"] if isinstance(v, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me)
+    link(ob, C_HERO)
+    return assign(ob, "red")
+
+head = arrowhead("ArrowHead")
+head.scale = (1, 1, 1); head.keyframe_insert("scale", frame=REVEAL_START)
+head.scale = (2.2, 2.2, 2.2); head.keyframe_insert("scale", frame=FRAMES - 10)
 head.rotation_mode = "QUATERNION"
 for f in range(1, FRAMES + 1):
-    s = head_s(f)
-    cu.bevel_factor_end = s / L
+    cu.bevel_factor_end = head_s(f) / L
     cu.keyframe_insert("bevel_factor_end", frame=f)
-    t = tangent(s)
-    head.location = at(s) + t * 9
-    head.rotation_quaternion = t.to_track_quat("Z", "Y")
-    head.keyframe_insert("location", frame=f)
-    head.keyframe_insert("rotation_quaternion", frame=f)
+# thicken the line for the wide reveal so it still reads from far away
+cu.bevel_depth = 2.4; cu.keyframe_insert("bevel_depth", frame=REVEAL_START)
+cu.bevel_depth = 5.5; cu.keyframe_insert("bevel_depth", frame=FRAMES - 10)
 
 def path_clearance(x, y, hw):
     """Lowest arrow height passing over this footprint, or None if it never does."""
@@ -402,9 +416,9 @@ tgt = bpy.data.objects.new("CamTarget", None); link(tgt, C_CAM)
 con = cam.constraints.new("TRACK_TO")
 con.target = tgt; con.track_axis = "TRACK_NEGATIVE_Z"; con.up_axis = "UP_Y"
 
-WIDE_POS = Vector((BK.x + 380, BK.y - 560, 330))
-WIDE_TGT = Vector((BK.x, BK.y + 40, 520))
-LAG, UP, SIDE = 70, 20, 30
+WIDE_POS = Vector((BK.x + 720, BK.y - 960, 420))
+WIDE_TGT = Vector((BK.x, BK.y + 40, 540))
+LAG, UP, SIDE = 60, 24, 26   # off to the side, so the arrow reads in profile
 
 def smooth(u):
     u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
@@ -442,6 +456,22 @@ for f in range(1, FRAMES + 1):
     cam.location = pos; cam.keyframe_insert("location", frame=f)
     tgt.location = tg; tgt.keyframe_insert("location", frame=f)
 scene.camera = cam
+
+# Key the arrowhead: points along the line, flat face turned to the camera
+cfc = cam.animation_data.action.fcurves
+for f in range(1, FRAMES + 1):
+    sh_ = head_s(f)
+    t = tangent(sh_)
+    p = at(sh_) + t * 2
+    c = Vector([cfc[i].evaluate(f) for i in range(3)])
+    v = c - p
+    n = v - t * v.dot(t)
+    n = n.normalized() if n.length > 1e-4 else Vector((0, 0, 1))
+    x = t.cross(n).normalized()
+    head.location = p
+    head.rotation_quaternion = Matrix((x, t, n)).transposed().to_quaternion()
+    head.keyframe_insert("location", frame=f)
+    head.keyframe_insert("rotation_quaternion", frame=f)
 
 # Cards pop in as the camera approaches
 for e in cards + [o for o in bpy.data.objects if o.name.startswith(("chart_bar", "pin_"))]:
@@ -496,12 +526,12 @@ os.makedirs(OUT, exist_ok=True)
 if "--save" in ARGS or "--render-preview" in ARGS or "--render-full" in ARGS:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "scene01_burj_khalifa.blend"))
 if "--render-preview" in ARGS:
-    render(540, 960, tag="preview")
+    render(960, 540, tag="preview")
 if "--render-full" in ARGS:
-    render(1080, 1920, tag="full")
+    render(1920, 1080, tag="full")
 if "--still" in ARGS:   # e.g. --still 20,100,160
     for f in map(int, ARGS[ARGS.index("--still") + 1].split(",")):
         scene.frame_set(f)
-        scene.render.resolution_x, scene.render.resolution_y = 540, 960
+        scene.render.resolution_x, scene.render.resolution_y = 960, 540
         scene.render.filepath = os.path.join(OUT, f"still_{f:03d}.png")
         bpy.ops.render.render(write_still=True)
