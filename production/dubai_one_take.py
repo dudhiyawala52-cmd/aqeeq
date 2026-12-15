@@ -108,7 +108,7 @@ FR = Vector((400, 2000, 0))       # Dubai Frame (opening faces along Y)
 SA = Vector((600, 3600, 0))       # Burj Al Arab
 COAST_Y = 2900
 BL = Vector((1000, 5650, 330))   # the ad blimp (long axis along X, message faces -Y)
-BL_LEN, BL_R = 140, 19
+BL_LEN, BL_R = 170, 19
 
 # ---------- The arrow path ----------
 def catmull(pts, per=24):
@@ -123,8 +123,8 @@ def catmull(pts, per=24):
     return out
 
 V = lambda x, y, z: Vector((x, y, z))
-ctrl = [V(0, -300, 3), V(0, -210, 12), V(3, -130, 34), V(6, -70, 26),     # chart line: rise, dip
-        V(12, 30, 66), V(18, 110, 58), V(50, 230, 112), V(130, 380, 150), V(210, 500, 185)]
+ctrl = [V(0, -220, 4), V(1, -130, 14), V(4, -30, 34),                     # one smooth, steady climb
+        V(14, 80, 62), V(50, 210, 100), V(120, 360, 145), V(210, 500, 185)]
 KEY = {}
 
 def spiral(center, a_start, turns, za, zb, ra, rb, n):
@@ -140,9 +140,11 @@ KEY["bk_in"] = len(ctrl) - 1
 a0 = math.atan2(500 - BK.y, 210 - BK.x)
 pts, ae = spiral(BK, a0, 0.85, 205, 560, 100, 55, 22)
 ctrl += pts
-ctrl += [V(BK.x + 20 * math.cos(ae + 0.6), BK.y + 20 * math.sin(ae + 0.6), 760), V(BK.x + 6, BK.y + 70, 900)]
+# leave the tower in a wide, gentle arc (no sharp kink): keep turning while climbing, then level off
+ctrl += [V(BK.x + 70 * math.cos(ae + 0.55), BK.y + 70 * math.sin(ae + 0.55), 660),
+         V(BK.x + 60, BK.y + 150, 760), V(BK.x + 40, BK.y + 300, 800)]
 KEY["bk_out"] = len(ctrl) - 1
-ctrl += [V(372, 1150, 700), V(392, 1600, 230), V(400, 1860, 82)]
+ctrl += [V(380, 1250, 640), V(394, 1620, 250), V(400, 1860, 82)]
 KEY["frame"] = len(ctrl)
 ctrl += [V(400, 2000, 72), V(400, 2140, 74), V(410, 2380, 55), V(440, 2700, 34), V(480, 2980, 14), V(525, 3270, 10)]
 KEY["sail_in"] = len(ctrl) - 1
@@ -153,9 +155,10 @@ ctrl += [V(SA.x + 175 * math.cos(ae2 + 0.5), SA.y + 175 * math.sin(ae2 + 0.5), 8
 KEY["sail_out"] = len(ctrl) - 1
 ctrl += [V(740, 4000, 170), V(790, 4380, 240)]
 KEY["taxi"] = len(ctrl) - 1
-ctrl += [V(830, 4800, 268), V(870, 5200, 292), V(905, 5470, 306)]
+ctrl += [V(830, 4800, 268), V(870, 5200, 286), V(890, 5470, 290)]
 KEY["blimp"] = len(ctrl) - 1
-ctrl += [V(BL.x - 62, BL.y - BL_R - 8, 309), V(BL.x + 10, BL.y - BL_R - 7, 309), V(BL.x + 66, BL.y - BL_R - 6, 312)]
+# sweep in underneath the blimp: an underline below the hull and gondola, never across the message
+ctrl += [V(BL.x - 75, BL.y - 26, 290), V(BL.x + 10, BL.y - 24, 288), V(BL.x + 80, BL.y - 22, 292)]
 KEY["end"] = len(ctrl) - 1
 
 dense = catmull(ctrl)
@@ -184,8 +187,8 @@ def tangent(s):
     return (b - a).normalized() if (b - a).length > 1e-6 else Vector((0, 1, 0))
 
 # Timing: each landmark gets its share of the 30 s, whatever the distance
-MILES = [(1, 0), (66, ctrl_s[KEY["bk_in"]]), (138, ctrl_s[KEY["bk_out"]]), (200, ctrl_s[KEY["frame"]]),
-         (292, ctrl_s[KEY["sail_in"]]), (380, ctrl_s[KEY["sail_out"]]), (455, ctrl_s[KEY["taxi"]]),
+MILES = [(1, 0), (86, ctrl_s[KEY["bk_in"]]), (158, ctrl_s[KEY["bk_out"]]), (220, ctrl_s[KEY["frame"]]),
+         (296, ctrl_s[KEY["sail_in"]]), (372, ctrl_s[KEY["sail_out"]]), (452, ctrl_s[KEY["taxi"]]),
          (560, ctrl_s[KEY["blimp"]]), (648, L)]
 def raw_s(f):
     if f <= MILES[0][0]: return 0.0
@@ -383,13 +386,13 @@ def chip(name, loc, label, m="white", tm="ink", w=48, dot=True, scale=1.0):
     return c
 
 # Sheikh Zayed Road + Burj Khalifa: SEO / performance
-c = card("UI_Search", (-46, -200, 42))
+c = card("UI_Search", (-46, -110, 40))
 pill("search_bar", c, 74, 13, "white")
 child(cyl("search_icon", (0, 0, 0), 2.6, 1.0, "red", C_UI), c, (-29, 0, 0.9))
 child(text("search_txt", "marketing agency dubai", (0, 0, 0), 4.2, "ink", align="LEFT"), c, (-23, -0.2, 0.8))
 pill("rank_badge", c, 14, 14, "red", (44, 0, 0))
 child(text("rank_txt", "#1", (0, 0, 0), 6, "white"), c, (44, -0.2, 0.9))
-chip("UI_Reach", (52, -20, 76), "+248% REACH", "red", "white", w=50, dot=False)
+chip("UI_Reach", (52, 60, 84), "+248% REACH", "red", "white", w=50, dot=False)
 h = tower("ChartTower", -96, 330, 40, 40, 120)
 for i, bh in enumerate((14, 26, 42)):
     pops.append(box(f"chart_bar_{i}", (-108 + i * 12, 330, h + bh / 2), (8, 8, bh), "red", C_UI))
@@ -450,6 +453,10 @@ taxi.scale = (1.8, 1.8, 1.8)   # hero prop: a little larger than life so it read
 def dot_text(lines, origin, pitch=1.35, r=0.5):
     """Dot-matrix LED message on the blimp's side, following the hull."""
     F = {"T": ["11111","00100","00100","00100","00100","00100","00100"],
+         "E": ["11111","10000","10000","11110","10000","10000","11111"],
+         "N": ["10001","11001","10101","10011","10001","10001","10001"],
+         "I": ["01110","00100","00100","00100","00100","00100","01110"],
+         "K": ["10001","10010","10100","11000","10100","10010","10001"],
          "O": ["01110","10001","10001","10001","10001","10001","01110"],
          "G": ["01110","10001","10000","10111","10001","10001","01111"],
          "D": ["11110","10001","10001","10001","10001","10001","11110"],
@@ -488,7 +495,7 @@ def blimp():
     box("Blimp_gondola", (BL.x + 8, BL.y, BL.z - BL_R - 2.5), (22, 6, 5), "white", C_LAND, bevel=2.4)
     for i in range(4):
         box(f"Blimp_window_{i}", (BL.x + 1 + i * 4.6, BL.y - 3.1, BL.z - BL_R - 2.5), (2.8, 0.3, 1.8), "ink", C_LAND)
-    dot_text(["TOO GOOD TO", "SCROLL PAST."], Vector((BL.x + 6, 0, BL.z + 1)))
+    dot_text(["SEEN. CLICKED.", "SOLD."], Vector((BL.x + 4, 0, BL.z + 1)), pitch=1.2)
     m = aqeeq_mark("Blimp_Mark", 13)
     if m:
         m.location = (BL.x - BL_LEN / 2 + 8, BL.y - 1.0, BL.z + 9)
